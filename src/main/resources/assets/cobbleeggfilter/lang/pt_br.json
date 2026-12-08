@@ -43,5 +43,20 @@
   "cobbleeggfilter.jei.info.1": "Um filtro do Create para ovos Pokémon do Cobbreeding. Funciona em qualquer lugar que aceite filtro: funis, esteiras, braços mecânicos, depósitos inteligentes e categorias do Stock Keeper.",
   "cobbleeggfilter.jei.info.2": "Clique com o botão direito segurando o filtro para escolher os critérios: natureza, shiny, habilidade oculta, mínimo de IVs em 31 e movimentos de ovo.",
   "cobbleeggfilter.jei.info.3": "Os botões do rodapé definem o modo: o ovo passa se bater com todos os critérios, se bater com qualquer um, ou é bloqueado se bater com algum. Sem critérios, aceita qualquer ovo Pokémon.",
-  "cobbleeggfilter.jei.info.4": "Com a criptografia de ovos do Cobbreeding ligada, os dados do ovo só podem ser lidos no servidor. A triagem por funis e esteiras funciona normalmente; telas que testam o filtro no cliente não enxergam esses dados."
+  "cobbleeggfilter.jei.info.4": "Com a criptografia de ovos do Cobbreeding ligada, os dados do ovo só podem ser lidos no servidor. A triagem por funis e esteiras funciona normalmente; telas que testam o filtro no cliente não enxergam esses dados.",
+
+  "cobbleeggfilter.criterion.perfect_iv_stats": "IV 31 em",
+  "cobbleeggfilter.gui.perfect_iv_stat": "Exigir IV 31 em %s",
+  "cobbleeggfilter.stat.hp": "PS",
+  "cobbleeggfilter.stat.hp.short": "PS",
+  "cobbleeggfilter.stat.attack": "Ataque",
+  "cobbleeggfilter.stat.attack.short": "Atq",
+  "cobbleeggfilter.stat.defence": "Defesa",
+  "cobbleeggfilter.stat.defence.short": "Def",
+  "cobbleeggfilter.stat.special_attack": "Ataque Especial",
+  "cobbleeggfilter.stat.special_attack.short": "AtE",
+  "cobbleeggfilter.stat.special_defence": "Defesa Especial",
+  "cobbleeggfilter.stat.special_defence.short": "DfE",
+  "cobbleeggfilter.stat.speed": "Velocidade",
+  "cobbleeggfilter.stat.speed.short": "Vel"
 }

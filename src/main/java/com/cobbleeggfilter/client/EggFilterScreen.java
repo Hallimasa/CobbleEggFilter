@@ -89,6 +89,8 @@ public class EggFilterScreen extends AbstractSimiContainerScreen<EggFilterMenu> 
 	private static final int ROW_2 = ROW_1 + 22;
 	private static final int ROW_3 = ROW_2 + 22;
 
+	private static final int STAT_GAP = 2;
+
 	private static final int TITLE_COLOR = 0x592424;
 	private static final int LABEL_COLOR = 0xFFFFFF;
 
@@ -121,15 +123,22 @@ public class EggFilterScreen extends AbstractSimiContainerScreen<EggFilterMenu> 
 
 		collectOptions();
 
-		// Natureza / IVs perfeitos
+		// Natureza / Habilidade oculta
 		List<Component> natureOptions = new ArrayList<>();
 		natureOptions.add(EggFilterText.any());
 		natureIds.forEach(id -> natureOptions.add(EggFilterText.nature(id)));
 		selection(x + MARGIN, y + ROW_1, "nature", natureOptions, indexOf(natureIds, config.nature()),
 			i -> update(menu.config.withNature(i == 0 ? "" : natureIds.get(i - 1))));
+		triState(x + COL2_X, y + ROW_1, "hidden_ability", config.hiddenAbility(),
+			s -> update(menu.config.withHiddenAbility(s)));
 
-		Label ivLabel = label(x + COL2_X, y + ROW_1);
-		ScrollInput ivInput = new ScrollInput(x + COL2_X, y + ROW_1, COL_W, FIELD_H).withRange(0, 7)
+		// Shiny / Movimentos de ovo
+		triState(x + MARGIN, y + ROW_2, "shiny", config.shiny(), s -> update(menu.config.withShiny(s)));
+		triState(x + COL2_X, y + ROW_2, "egg_moves", config.eggMoves(), s -> update(menu.config.withEggMoves(s)));
+
+		// IVs: quantos em 31 / quais atributos precisam estar em 31
+		Label ivLabel = label(x + MARGIN, y + ROW_3);
+		ScrollInput ivInput = new ScrollInput(x + MARGIN, y + ROW_3, COL_W, FIELD_H).withRange(0, 7)
 			.format(i -> EggFilterText.labeled(EggFilterText.criterion("min_perfect_ivs"), EggFilterText.ivs(i)))
 			.titled(EggFilterText.criterion("min_perfect_ivs"))
 			.addHint(EggFilterText.tr("gui.min_perfect_ivs.hint"))
@@ -139,13 +148,12 @@ public class EggFilterScreen extends AbstractSimiContainerScreen<EggFilterMenu> 
 		addRenderableWidget(ivInput);
 		addRenderableWidget(ivLabel);
 
-		// Shiny / Habilidade oculta
-		triState(x + MARGIN, y + ROW_2, "shiny", config.shiny(), s -> update(menu.config.withShiny(s)));
-		triState(x + COL2_X, y + ROW_2, "hidden_ability", config.hiddenAbility(),
-			s -> update(menu.config.withHiddenAbility(s)));
-
-		// Movimentos de ovo
-		triState(x + MARGIN, y + ROW_3, "egg_moves", config.eggMoves(), s -> update(menu.config.withEggMoves(s)));
+		int toggleW = (COL_W - (EggFilterConfig.STAT_COUNT - 1) * STAT_GAP) / EggFilterConfig.STAT_COUNT;
+		int togglesX = x + COL2_X + (COL_W - EggFilterConfig.STAT_COUNT * toggleW
+			- (EggFilterConfig.STAT_COUNT - 1) * STAT_GAP) / 2;
+		for (int stat = 0; stat < EggFilterConfig.STAT_COUNT; stat++)
+			addRenderableWidget(new IvStatToggle(togglesX + stat * (toggleW + STAT_GAP), y + ROW_3, toggleW, FIELD_H,
+				stat, config.requiresPerfectIv(stat), s -> update(menu.config.togglePerfectIv(s))));
 
 		// Modo (mesmos ícones e semântica do Filtro de Atributos)
 		int by = footerY() + 6;
@@ -275,6 +283,7 @@ public class EggFilterScreen extends AbstractSimiContainerScreen<EggFilterMenu> 
 			drawField(graphics, x + COL2_X, y + row, COL_W);
 		}
 		drawField(graphics, x + MARGIN, y + ROW_3, COL_W);
+		// à direita da linha 3 ficam os botões de atributo, que desenham o próprio fundo
 
 		// Ícone de ovo (alternando entre os tipos) no slot decorativo do rodapé
 		if (!eggIcons.isEmpty()) {

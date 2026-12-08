@@ -43,5 +43,20 @@
   "cobbleeggfilter.jei.info.1": "A Create filter for Cobbreeding Pokémon eggs. Works anywhere a filter fits: funnels, belts, mechanical arms, smart depots and Stock Keeper categories.",
   "cobbleeggfilter.jei.info.2": "Right-click while holding the filter to pick the criteria: nature, shiny, hidden ability, minimum number of 31 IVs and egg moves.",
   "cobbleeggfilter.jei.info.3": "The footer buttons set the mode: eggs pass if they match all criteria, if they match any of them, or are blocked if they match any. With no criteria it accepts any Pokémon egg.",
-  "cobbleeggfilter.jei.info.4": "With Cobbreeding egg encryption enabled, egg data can only be read on the server. Sorting with funnels and belts works normally; screens that test the filter on the client cannot see that data."
+  "cobbleeggfilter.jei.info.4": "With Cobbreeding egg encryption enabled, egg data can only be read on the server. Sorting with funnels and belts works normally; screens that test the filter on the client cannot see that data.",
+
+  "cobbleeggfilter.criterion.perfect_iv_stats": "31 IV in",
+  "cobbleeggfilter.gui.perfect_iv_stat": "Require a 31 IV in %s",
+  "cobbleeggfilter.stat.hp": "HP",
+  "cobbleeggfilter.stat.hp.short": "HP",
+  "cobbleeggfilter.stat.attack": "Attack",
+  "cobbleeggfilter.stat.attack.short": "Atk",
+  "cobbleeggfilter.stat.defence": "Defense",
+  "cobbleeggfilter.stat.defence.short": "Def",
+  "cobbleeggfilter.stat.special_attack": "Special Attack",
+  "cobbleeggfilter.stat.special_attack.short": "SpA",
+  "cobbleeggfilter.stat.special_defence": "Special Defense",
+  "cobbleeggfilter.stat.special_defence.short": "SpD",
+  "cobbleeggfilter.stat.speed": "Speed",
+  "cobbleeggfilter.stat.speed.short": "Spe"
 }

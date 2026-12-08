@@ -15,6 +15,7 @@ funis, esteiras, braços mecânicos, depósitos inteligentes, Stock Keeper...
 | Shiny | propriedades | só no servidor* |
 | Habilidade oculta | propriedades + dados da espécie | só no servidor* |
 | Mínimo de IVs em 31 (0 a 6) | propriedades | só no servidor* |
+| IV 31 em atributos escolhidos (PS, Ataque, Defesa, Atq. Esp., Def. Esp., Velocidade) | propriedades | só no servidor* |
 | Tem movimento de ovo | propriedades | só no servidor* |
 
 Modos (mesmos ícones do Filtro de Atributos): **permitir se qualquer critério bater**, **permitir se todos baterem**

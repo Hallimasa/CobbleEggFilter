@@ -45,7 +45,5 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 
 ## Por último
 
-- [ ] **Escolher quais IVs precisam estar em 31** (pedido do usuário). Hoje o filtro só conta quantos IVs estão em
-  31, sem dizer quais. Adicionar uma sub-opção no critério de IVs para marcar os atributos exigidos (HP, Ataque,
-  Defesa, Atq. Esp., Def. Esp., Velocidade), ex.: só Ataque + Velocidade. Os 6 IVs já são lidos individualmente;
-  falta config, tela e testes. Ideia relacionada: IV em 0 (Trick Room) e soma mínima de IVs.
+- [x] **Escolher quais IVs precisam estar em 31:** 6 botões (PS, Atq, Def, AtE, DfE, Vel) ao lado do campo "IVs
+  31"; o ovo precisa ter 31 em todos os marcados. Falta conferir a tela no jogo.

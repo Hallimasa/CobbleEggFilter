@@ -46,6 +46,9 @@ public class EggFilterGameTests {
 	private static final String EEVEE = "eevee shiny=true nature=modest ability=anticipation hp_iv=31 attack_iv=31 "
 		+ "defence_iv=31 special_attack_iv=31 special_defence_iv=10 speed_iv=31 moves=wish,curse "
 		+ "pokeball=cobblemon:great_ball";
+	// Bits de EggFilterConfig.perfectIvStats
+	private static final int HP = 1, ATTACK = 1 << 1, SPECIAL_DEFENCE = 1 << 4, SPEED = 1 << 5;
+
 	private static final String MAGIKARP = "magikarp shiny=false nature=adamant ability=swiftswim hp_iv=0 "
 		+ "attack_iv=0 defence_iv=0 special_attack_iv=0 special_defence_iv=0 speed_iv=0";
 
@@ -164,6 +167,15 @@ public class EggFilterGameTests {
 			new Case("sem habilidade oculta", base.withHiddenAbility(TriState.YES), magikarp, true, false),
 			new Case("5 IVs perfeitos", base.withMinPerfectIvs(5), eevee, true, true),
 			new Case("6 IVs perfeitos", base.withMinPerfectIvs(6), eevee, true, false),
+			new Case("IV 31 em ataque e velocidade", base.withPerfectIvStats(ATTACK | SPEED), eevee, true, true),
+			new Case("IV 31 em def. esp. (eevee tem 10)", base.withPerfectIvStats(SPECIAL_DEFENCE), eevee, true,
+				false),
+			new Case("IV 31 em ataque e def. esp.", base.withPerfectIvStats(ATTACK | SPECIAL_DEFENCE), eevee, true,
+				false),
+			new Case("IV 31 em PS no magikarp", base.withPerfectIvStats(HP), magikarp, true, false),
+			new Case("5 IVs + ataque e velocidade", base.withMinPerfectIvs(5).withPerfectIvStats(ATTACK | SPEED), eevee,
+				true, true),
+			new Case("cliente: IV por atributo desconhecido", base.withPerfectIvStats(HP), eevee, false, false),
 			new Case("egg moves", base.withEggMoves(TriState.YES), eevee, true, true),
 			new Case("sem egg moves", base.withEggMoves(TriState.NO), magikarp, true, true),
 			new Case("todos: modest + shiny", base.withNature("modest").withShiny(TriState.YES), eevee, true, true),
@@ -200,7 +212,7 @@ public class EggFilterGameTests {
 		EggFilterMenu menu = EggFilterMenu.create(0, player.getInventory(), player.getMainHandItem());
 		check(helper, stored.equals(menu.config), "menu deveria ler a config do item, veio " + menu.config);
 
-		EggFilterConfig edited = stored.withShiny(TriState.YES);
+		EggFilterConfig edited = stored.withShiny(TriState.YES).withPerfectIvStats(ATTACK | SPEED);
 		menu.config = edited;
 		menu.removed(player);
 		check(helper, edited.equals(EggFilterItem.getConfig(player.getMainHandItem())),

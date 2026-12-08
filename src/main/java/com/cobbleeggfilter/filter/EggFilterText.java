@@ -54,6 +54,19 @@ public final class EggFilterText {
 		return nature != null ? Component.translatable(nature.getDisplayName()) : Component.literal(id);
 	}
 
+	private static final String[] STAT_KEYS = { "hp", "attack", "defence", "special_attack", "special_defence",
+		"speed" };
+
+	/** Nome do atributo (0 = HP ... 5 = Velocidade). */
+	public static MutableComponent stat(int stat) {
+		return tr("stat." + STAT_KEYS[stat]);
+	}
+
+	/** Abreviação do atributo, para os botões da tela. */
+	public static MutableComponent statShort(int stat) {
+		return tr("stat." + STAT_KEYS[stat] + ".short");
+	}
+
 	/**
 	 * "Rótulo: valor" já resolvido num texto só. O {@code Label} do Create desenha {@code text.plainCopy()}, que
 	 * descarta os componentes filhos: por isso o texto inteiro precisa ficar na raiz.
@@ -78,6 +91,19 @@ public final class EggFilterText {
 			lines.add(line(criterion("hidden_ability"), triState(c.hiddenAbility())));
 		if (c.minPerfectIvs() > 0)
 			lines.add(line(criterion("min_perfect_ivs"), ivs(c.minPerfectIvs())));
+		if (c.perfectIvStats() != 0) {
+			MutableComponent stats = Component.empty();
+			boolean first = true;
+			for (int stat = 0; stat < EggFilterConfig.STAT_COUNT; stat++) {
+				if (!c.requiresPerfectIv(stat))
+					continue;
+				if (!first)
+					stats.append(", ");
+				stats.append(stat(stat));
+				first = false;
+			}
+			lines.add(line(criterion("perfect_iv_stats"), stats));
+		}
 		if (c.eggMoves() != TriState.ANY)
 			lines.add(line(criterion("egg_moves"), triState(c.eggMoves())));
 		return lines;
