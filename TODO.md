@@ -47,3 +47,12 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 
 - [x] **Escolher quais IVs precisam estar em 31:** 6 botões (PS, Atq, Def, AtE, DfE, Vel) ao lado do campo "IVs
   31"; o ovo precisa ter 31 em todos os marcados. Falta conferir a tela no jogo.
+- [ ] **Juntar os dois critérios de IV** (pedido do usuário, 2026-12-08). "IVs 31: N ou mais" ficou redundante ao lado
+  dos botões de atributo, e os botões ficaram apertados (no jogo, "SpA" e "SpD" encostam na borda). Proposta, aguardando
+  a decisão do usuário:
+  - **A (recomendada): manter a contagem, compacta.** A linha 3 vira uma faixa inteira: um seletor pequeno "≥N" (rolar
+    para mudar, 0 = desligado) e os 6 botões com o dobro da largura atual. A contagem continua servindo para "5 IVs
+    quaisquer", que é o caso comum de breeding; os botões servem para "esses atributos específicos".
+  - **B: remover a contagem.** A linha 3 fica só com os 6 botões, bem largos. Perde-se o "N IVs quaisquer em 31".
+  Filtros já configurados com contagem: em A nada muda; em B a contagem é ignorada.
+
