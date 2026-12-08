@@ -8,7 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 logoFile="logo.png"
 description='''
-Adiciona o Filtro de Ovos Pokémon ao Create: um novo tipo de filtro que separa os ovos do Cobbreeding por natureza, shiny, habilidade oculta, IVs perfeitos e movimentos de ovo.
+Adiciona o Filtro de Ovos Pokémon ao Create: um novo tipo de filtro que separa os ovos do Cobbreeding por natureza, shiny, habilidade oculta, IVs em 31 por atributo e movimentos de ovo.
 '''
 
 [[dependencies.${mod_id}]]

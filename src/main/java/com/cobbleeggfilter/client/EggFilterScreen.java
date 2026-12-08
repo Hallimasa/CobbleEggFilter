@@ -90,6 +90,7 @@ public class EggFilterScreen extends AbstractSimiContainerScreen<EggFilterMenu> 
 	private static final int ROW_3 = ROW_2 + 22;
 
 	private static final int STAT_GAP = 2;
+	private static final int IV_CAPTION_W = 52;
 
 	private static final int TITLE_COLOR = 0x592424;
 	private static final int LABEL_COLOR = 0xFFFFFF;
@@ -136,24 +137,16 @@ public class EggFilterScreen extends AbstractSimiContainerScreen<EggFilterMenu> 
 		triState(x + MARGIN, y + ROW_2, "shiny", config.shiny(), s -> update(menu.config.withShiny(s)));
 		triState(x + COL2_X, y + ROW_2, "egg_moves", config.eggMoves(), s -> update(menu.config.withEggMoves(s)));
 
-		// IVs: quantos em 31 / quais atributos precisam estar em 31
-		Label ivLabel = label(x + MARGIN, y + ROW_3);
-		ScrollInput ivInput = new ScrollInput(x + MARGIN, y + ROW_3, COL_W, FIELD_H).withRange(0, 7)
-			.format(i -> EggFilterText.labeled(EggFilterText.criterion("min_perfect_ivs"), EggFilterText.ivs(i)))
-			.titled(EggFilterText.criterion("min_perfect_ivs"))
-			.addHint(EggFilterText.tr("gui.min_perfect_ivs.hint"))
-			.writingTo(ivLabel)
-			.calling(i -> update(menu.config.withMinPerfectIvs(i)));
-		ivInput.setState(config.minPerfectIvs());
-		addRenderableWidget(ivInput);
-		addRenderableWidget(ivLabel);
-
-		int toggleW = (COL_W - (EggFilterConfig.STAT_COUNT - 1) * STAT_GAP) / EggFilterConfig.STAT_COUNT;
-		int togglesX = x + COL2_X + (COL_W - EggFilterConfig.STAT_COUNT * toggleW
-			- (EggFilterConfig.STAT_COUNT - 1) * STAT_GAP) / 2;
-		for (int stat = 0; stat < EggFilterConfig.STAT_COUNT; stat++)
-			addRenderableWidget(new IvStatToggle(togglesX + stat * (toggleW + STAT_GAP), y + ROW_3, toggleW, FIELD_H,
-				stat, config.requiresPerfectIv(stat), s -> update(menu.config.togglePerfectIv(s))));
+		// IVs: legenda + um botão por atributo, ocupando a linha inteira
+		int togglesX = x + MARGIN + IV_CAPTION_W + STAT_GAP;
+		int togglesSpan = FULL_W - IV_CAPTION_W;
+		int count = EggFilterConfig.STAT_COUNT;
+		for (int stat = 0; stat < count; stat++) {
+			int left = togglesX + stat * togglesSpan / count;
+			int right = togglesX + (stat + 1) * togglesSpan / count - STAT_GAP;
+			addRenderableWidget(new IvStatToggle(left, y + ROW_3, right - left, FIELD_H, stat,
+				config.requiresPerfectIv(stat), s -> update(menu.config.togglePerfectIv(s))));
+		}
 
 		// Modo (mesmos ícones e semântica do Filtro de Atributos)
 		int by = footerY() + 6;
@@ -282,8 +275,10 @@ public class EggFilterScreen extends AbstractSimiContainerScreen<EggFilterMenu> 
 			drawField(graphics, x + MARGIN, y + row, COL_W);
 			drawField(graphics, x + COL2_X, y + row, COL_W);
 		}
-		drawField(graphics, x + MARGIN, y + ROW_3, COL_W);
-		// à direita da linha 3 ficam os botões de atributo, que desenham o próprio fundo
+		// Linha 3: legenda dos IVs; os botões de atributo desenham o próprio fundo
+		drawField(graphics, x + MARGIN, y + ROW_3, IV_CAPTION_W);
+		graphics.drawString(font, EggFilterText.criterion("perfect_iv_stats").append(":"), x + MARGIN + 5,
+			y + ROW_3 + 5, LABEL_COLOR, true);
 
 		// Ícone de ovo (alternando entre os tipos) no slot decorativo do rodapé
 		if (!eggIcons.isEmpty()) {

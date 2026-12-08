@@ -26,9 +26,8 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 
 - [x] **Ver a tela no jogo:** rótulos aparecendo, textos cabendo nos campos e escala de GUI 4 em 1080p (conferido
   nos prints de 2026-12-08, em inglês).
-- [ ] **Stock Keeper** (o usuário usa e gostou da ideia; vai testar): confirmar que as categorias com Filtro de Ovos
-  funcionam. Elas testam o filtro no cliente: com ovos criptografados o cliente não lê nenhum dos critérios; sem
-  criptografia (caso do servidor), lê tudo.
+- [x] **Stock Keeper:** categorias com Filtro de Ovos funcionam (testado pelo usuário em 2026-12-08, com categorias
+  por shiny, natureza e IV).
 - [x] **Config de criptografia do servidor:** `eggEncryptionEnabled: false` lá; o pack continua com `true` (decisão
   do usuário). O mod precisa funcionar nos dois cenários.
 
@@ -47,12 +46,5 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 
 - [x] **Escolher quais IVs precisam estar em 31:** 6 botões (PS, Atq, Def, AtE, DfE, Vel) ao lado do campo "IVs
   31"; o ovo precisa ter 31 em todos os marcados. Falta conferir a tela no jogo.
-- [ ] **Juntar os dois critérios de IV** (pedido do usuário, 2026-12-08). "IVs 31: N ou mais" ficou redundante ao lado
-  dos botões de atributo, e os botões ficaram apertados (no jogo, "SpA" e "SpD" encostam na borda). Proposta, aguardando
-  a decisão do usuário:
-  - **A (recomendada): manter a contagem, compacta.** A linha 3 vira uma faixa inteira: um seletor pequeno "≥N" (rolar
-    para mudar, 0 = desligado) e os 6 botões com o dobro da largura atual. A contagem continua servindo para "5 IVs
-    quaisquer", que é o caso comum de breeding; os botões servem para "esses atributos específicos".
-  - **B: remover a contagem.** A linha 3 fica só com os 6 botões, bem largos. Perde-se o "N IVs quaisquer em 31".
-  Filtros já configurados com contagem: em A nada muda; em B a contagem é ignorada.
-
+- [x] **Juntar os dois critérios de IV:** opção B escolhida pelo usuário. A contagem "IVs 31: N ou mais" saiu; a linha 3
+  tem só a legenda "IV 31 em:" e os 6 botões, bem mais largos. Filtros antigos ignoram a contagem.

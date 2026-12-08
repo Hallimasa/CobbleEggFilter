@@ -43,10 +43,6 @@ public final class EggFilterText {
 		return tr("mode." + m.getSerializedName() + ".description");
 	}
 
-	public static MutableComponent ivs(int min) {
-		return min <= 0 ? any() : tr("value.ivs_at_least", min);
-	}
-
 	public static MutableComponent nature(String id) {
 		if (id == null || id.isEmpty())
 			return any();
@@ -89,8 +85,6 @@ public final class EggFilterText {
 			lines.add(line(criterion("shiny"), triState(c.shiny())));
 		if (c.hiddenAbility() != TriState.ANY)
 			lines.add(line(criterion("hidden_ability"), triState(c.hiddenAbility())));
-		if (c.minPerfectIvs() > 0)
-			lines.add(line(criterion("min_perfect_ivs"), ivs(c.minPerfectIvs())));
 		if (c.perfectIvStats() != 0) {
 			MutableComponent stats = Component.empty();
 			boolean first = true;

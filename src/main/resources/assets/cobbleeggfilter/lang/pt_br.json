@@ -4,13 +4,11 @@
   "cobbleeggfilter.criterion.nature": "Natureza",
   "cobbleeggfilter.criterion.shiny": "Shiny",
   "cobbleeggfilter.criterion.hidden_ability": "Hab. oculta",
-  "cobbleeggfilter.criterion.min_perfect_ivs": "IVs 31",
   "cobbleeggfilter.criterion.egg_moves": "Mov. de ovo",
 
   "cobbleeggfilter.value.any": "Qualquer",
   "cobbleeggfilter.value.yes": "Sim",
   "cobbleeggfilter.value.no": "Não",
-  "cobbleeggfilter.value.ivs_at_least": "%s ou mais",
 
   "cobbleeggfilter.mode.match_any": "Permitir (qualquer critério)",
   "cobbleeggfilter.mode.match_any.description": "Ovos passam se baterem com pelo menos um dos critérios definidos.",
@@ -21,7 +19,6 @@
 
   "cobbleeggfilter.summary.any_egg": "Qualquer ovo Pokémon",
 
-  "cobbleeggfilter.gui.min_perfect_ivs.hint": "Mínimo de IVs no máximo (31)",
   "cobbleeggfilter.gui.reset": "Limpar filtro",
   "cobbleeggfilter.gui.confirm": "Confirmar",
 
@@ -41,7 +38,7 @@
   "cobbleeggfilter.command.field.pokeball": "Pokébola",
 
   "cobbleeggfilter.jei.info.1": "Um filtro do Create para ovos Pokémon do Cobbreeding. Funciona em qualquer lugar que aceite filtro: funis, esteiras, braços mecânicos, depósitos inteligentes e categorias do Stock Keeper.",
-  "cobbleeggfilter.jei.info.2": "Clique com o botão direito segurando o filtro para escolher os critérios: natureza, shiny, habilidade oculta, mínimo de IVs em 31 e movimentos de ovo.",
+  "cobbleeggfilter.jei.info.2": "Clique com o botão direito segurando o filtro para escolher os critérios: natureza, shiny, habilidade oculta, quais IVs precisam estar em 31 e movimentos de ovo.",
   "cobbleeggfilter.jei.info.3": "Os botões do rodapé definem o modo: o ovo passa se bater com todos os critérios, se bater com qualquer um, ou é bloqueado se bater com algum. Sem critérios, aceita qualquer ovo Pokémon.",
   "cobbleeggfilter.jei.info.4": "Com a criptografia de ovos do Cobbreeding ligada, os dados do ovo só podem ser lidos no servidor. A triagem por funis e esteiras funciona normalmente; telas que testam o filtro no cliente não enxergam esses dados.",
 

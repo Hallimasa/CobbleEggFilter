@@ -165,16 +165,13 @@ public class EggFilterGameTests {
 			new Case("magikarp não shiny", base.withShiny(TriState.NO), magikarp, true, true),
 			new Case("habilidade oculta", base.withHiddenAbility(TriState.YES), eevee, true, true),
 			new Case("sem habilidade oculta", base.withHiddenAbility(TriState.YES), magikarp, true, false),
-			new Case("5 IVs perfeitos", base.withMinPerfectIvs(5), eevee, true, true),
-			new Case("6 IVs perfeitos", base.withMinPerfectIvs(6), eevee, true, false),
+			new Case("todos os IVs em 31 (eevee tem 5)", base.withPerfectIvStats(0b111111), eevee, true, false),
 			new Case("IV 31 em ataque e velocidade", base.withPerfectIvStats(ATTACK | SPEED), eevee, true, true),
 			new Case("IV 31 em def. esp. (eevee tem 10)", base.withPerfectIvStats(SPECIAL_DEFENCE), eevee, true,
 				false),
 			new Case("IV 31 em ataque e def. esp.", base.withPerfectIvStats(ATTACK | SPECIAL_DEFENCE), eevee, true,
 				false),
 			new Case("IV 31 em PS no magikarp", base.withPerfectIvStats(HP), magikarp, true, false),
-			new Case("5 IVs + ataque e velocidade", base.withMinPerfectIvs(5).withPerfectIvStats(ATTACK | SPEED), eevee,
-				true, true),
 			new Case("cliente: IV por atributo desconhecido", base.withPerfectIvStats(HP), eevee, false, false),
 			new Case("egg moves", base.withEggMoves(TriState.YES), eevee, true, true),
 			new Case("sem egg moves", base.withEggMoves(TriState.NO), magikarp, true, true),
@@ -202,7 +199,7 @@ public class EggFilterGameTests {
 
 	@GameTest(template = "empty")
 	public static void menuReadsAndSavesConfig(GameTestHelper helper) {
-		EggFilterConfig stored = EggFilterConfig.DEFAULT.withNature("calm").withMinPerfectIvs(4)
+		EggFilterConfig stored = EggFilterConfig.DEFAULT.withNature("calm").withPerfectIvStats(HP)
 			.withMode(Mode.DENY);
 		ItemStack filter = new ItemStack(ModRegistry.EGG_FILTER.get());
 		filter.set(ModRegistry.EGG_FILTER_CONFIG.get(), stored);
