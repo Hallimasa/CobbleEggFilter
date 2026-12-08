@@ -77,8 +77,9 @@ copia o jar do mod para a mesma pasta `mods`, trocando versões antigas dele.
 
 ## Licença
 
-Código sob a licença MIT (veja `LICENSE`). A logo e a textura do item são arte própria deste projeto. Nenhum asset do
-Create, do Cobblemon ou do Cobbreeding é distribuído aqui.
+Código sob a licença MIT (veja `LICENSE`). A logo é arte própria deste projeto. Nenhum asset do Create, do Cobblemon
+ou do Cobbreeding é distribuído aqui: o ícone do filtro é um modelo que empilha, em tempo de execução, a textura do
+Filtro de Atributos do Create e a do ovo normal do Cobbreeding, lidas dos jars desses mods.
 
 A tela do filtro desenha pedaços da textura do Filtro de Atributos do Create em tempo de execução (a textura é lida
 do jar do Create instalado; nada é copiado, já que os assets do Create são "All Rights Reserved").

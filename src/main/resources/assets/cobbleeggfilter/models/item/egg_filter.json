@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "cobbleeggfilter:item/egg_filter"
+    "layer0": "create:item/attribute_filter",
+    "layer1": "cobbreeding:item/normal_pokemon_egg"
   }
 }
