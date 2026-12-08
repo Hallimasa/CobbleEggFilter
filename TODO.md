@@ -45,7 +45,7 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 
 - [x] Revisar a receita (pepita de latão + ovo + pepita de latão, aprovada).
 - [x] Tarefa Gradle `installToPack` para copiar o jar para a pasta `mods` do modpack depois de cada build.
-- [ ] `git init`, primeiro commit e repositório público no GitHub.
+- [ ] `git init` e primeiro commit (feitos); falta o repositório público no GitHub e o push.
 - [x] Logo do mod (`logoFile` no `neoforge.mods.toml`): simples, com uma chave inglesa e ovos, em arte própria.
 
 ## Por último
