@@ -39,7 +39,6 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 ## Integração
 
 - [x] Descrição do item no JEI (falta conferir no jogo).
-- [ ] Cena de Ponder: mostrar a proposta ao usuário antes de implementar; ele decide se entra.
 
 ## Projeto
 
