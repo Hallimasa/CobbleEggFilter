@@ -1,14 +1,17 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
+issueTrackerURL="https://github.com/Hallimasa/CobbleEggFilter/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 logoFile="logo.png"
+authors="Hallimasa"
+displayURL="https://github.com/Hallimasa/CobbleEggFilter"
 description='''
-Adiciona o Filtro de Ovos Pokémon ao Create: um novo tipo de filtro que separa os ovos do Cobbreeding por natureza, shiny, habilidade oculta, IVs em 31 por atributo e movimentos de ovo.
+Adds the Pokémon Egg Filter to Create: a new filter type that sorts Cobbreeding eggs by nature, shiny, hidden ability, perfect (31) IVs per stat and egg moves.
 '''
 
 [[dependencies.${mod_id}]]
