@@ -26,10 +26,6 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 
 - [x] **Ver a tela no jogo:** rótulos aparecendo, textos cabendo nos campos e escala de GUI 4 em 1080p (conferido
   nos prints de 2026-12-08, em inglês).
-- [ ] **Testar a triagem de verdade** em singleplayer. Shiny, hab. oculta, IVs e natureza funcionaram (testado pelo
-  usuário em 2026-12-08). Falta movimento de ovo: um filtro "Mov. de ovo: Sim" deve deixar passar só ovos com pelo
-  menos um movimento herdado (aparece no `/eggfilter inspect`), e "Não" só os sem nenhum.
-- [ ] **Testar num servidor dedicado**, com o mod instalado no servidor e no cliente.
 - [ ] **Stock Keeper** (o usuário usa e gostou da ideia; vai testar): confirmar que as categorias com Filtro de Ovos
   funcionam. Elas testam o filtro no cliente: com ovos criptografados o cliente não lê nenhum dos critérios; sem
   criptografia (caso do servidor), lê tudo.
