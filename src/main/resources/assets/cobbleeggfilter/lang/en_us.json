@@ -1,0 +1,47 @@
+{
+  "item.cobbleeggfilter.egg_filter": "Pokémon Egg Filter",
+
+  "cobbleeggfilter.criterion.nature": "Nature",
+  "cobbleeggfilter.criterion.shiny": "Shiny",
+  "cobbleeggfilter.criterion.hidden_ability": "Hidden abil.",
+  "cobbleeggfilter.criterion.min_perfect_ivs": "31 IVs",
+  "cobbleeggfilter.criterion.egg_moves": "Egg moves",
+
+  "cobbleeggfilter.value.any": "Any",
+  "cobbleeggfilter.value.yes": "Yes",
+  "cobbleeggfilter.value.no": "No",
+  "cobbleeggfilter.value.ivs_at_least": "%s or more",
+
+  "cobbleeggfilter.mode.match_any": "Allow (any criterion)",
+  "cobbleeggfilter.mode.match_any.description": "Eggs pass if they match at least one of the set criteria.",
+  "cobbleeggfilter.mode.match_all": "Allow (all criteria)",
+  "cobbleeggfilter.mode.match_all.description": "Eggs pass only if they match every set criterion.",
+  "cobbleeggfilter.mode.deny": "Deny",
+  "cobbleeggfilter.mode.deny.description": "Eggs matching any criterion are blocked; everything else passes.",
+
+  "cobbleeggfilter.summary.any_egg": "Any Pokémon egg",
+
+  "cobbleeggfilter.gui.min_perfect_ivs.hint": "Minimum number of maxed (31) IVs",
+  "cobbleeggfilter.gui.reset": "Clear filter",
+  "cobbleeggfilter.gui.confirm": "Confirm",
+
+  "cobbleeggfilter.command.not_an_egg": "Hold a Pokémon egg (Cobbreeding) in your main hand.",
+  "cobbleeggfilter.command.header": "Egg data:",
+  "cobbleeggfilter.command.unknown": "unknown",
+  "cobbleeggfilter.command.passes": "The filter in your off hand LETS this egg through.",
+  "cobbleeggfilter.command.blocked": "The filter in your off hand BLOCKS this egg.",
+  "cobbleeggfilter.command.field.species": "Species",
+  "cobbleeggfilter.command.field.type": "Type",
+  "cobbleeggfilter.command.field.decoded": "Properties read",
+  "cobbleeggfilter.command.field.shiny": "Shiny",
+  "cobbleeggfilter.command.field.nature": "Nature",
+  "cobbleeggfilter.command.field.ability": "Ability",
+  "cobbleeggfilter.command.field.ivs": "IVs (HP/Atk/Def/SpA/SpD/Spe)",
+  "cobbleeggfilter.command.field.egg_moves": "Egg moves",
+  "cobbleeggfilter.command.field.pokeball": "Poké Ball",
+
+  "cobbleeggfilter.jei.info.1": "A Create filter for Cobbreeding Pokémon eggs. Works anywhere a filter fits: funnels, belts, mechanical arms, smart depots and Stock Keeper categories.",
+  "cobbleeggfilter.jei.info.2": "Right-click while holding the filter to pick the criteria: nature, shiny, hidden ability, minimum number of 31 IVs and egg moves.",
+  "cobbleeggfilter.jei.info.3": "The footer buttons set the mode: eggs pass if they match all criteria, if they match any of them, or are blocked if they match any. With no criteria it accepts any Pokémon egg.",
+  "cobbleeggfilter.jei.info.4": "With Cobbreeding egg encryption enabled, egg data can only be read on the server. Sorting with funnels and belts works normally; screens that test the filter on the client cannot see that data."
+}

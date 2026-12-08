@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:nuggets/brass"
+    },
+    "E": {
+      "item": "minecraft:egg"
+    }
+  },
+  "pattern": [
+    "AEA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cobbleeggfilter:egg_filter"
+  }
+}

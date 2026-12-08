@@ -1,0 +1,173 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// ---------------------------------------------------------------------------
+// Dependências vindas do modpack (Create, Cobblemon, Cobbreeding e afins).
+// NeoForge 1.21.1 roda com nomes Mojang em produção, então os jars do pack
+// servem direto para compilar e para rodar no ambiente de desenvolvimento.
+// ---------------------------------------------------------------------------
+// local.properties (fora do git) guarda o caminho da pasta mods desta máquina.
+def localProps = new Properties()
+def localPropsFile = file('local.properties')
+if (localPropsFile.exists())
+    localPropsFile.withReader('UTF-8') { localProps.load(it) }
+def modsDirPath = project.findProperty('modpack_mods_dir') ?: localProps.getProperty('modpack_mods_dir')
+if (!modsDirPath) {
+    throw new GradleException("Defina 'modpack_mods_dir' (a pasta mods do modpack) em local.properties.")
+}
+def modsDir = file(modsDirPath)
+def packJar = { String name ->
+    def f = new File(modsDir, project.property(name).toString())
+    if (!f.exists()) {
+        throw new GradleException("Jar do modpack não encontrado: ${f}\nAjuste 'modpack_mods_dir' (local.properties) ou '${name}' (gradle.properties).")
+    }
+    return f
+}
+
+def createJar = packJar('create_jar')
+def cobblemonJar = packJar('cobblemon_jar')
+def cobbreedingJar = packJar('cobbreeding_jar')
+def kotlinForForgeJar = packJar('kotlinforforge_jar')
+def architecturyJar = packJar('architectury_jar')
+def clothConfigJar = packJar('clothconfig_jar')
+// JEI só para compilar o plugin (no dev ele pediria outras dependências do pack).
+def jeiJar = packJar('jei_jar')
+
+// O Create embute Flywheel, Ponder (Catnip) e Registrate via jar-in-jar, e o Kotlin for Forge
+// embute a stdlib do Kotlin (usada pelas classes do Cobblemon/Cobbreeding).
+// Para compilar contra eles, extraímos os jars internos.
+def jarJarDir = layout.buildDirectory.dir('jarJarDeps')
+def extractJarJar = tasks.register('extractJarJar', Copy) {
+    [createJar, kotlinForForgeJar].each { outer ->
+        from(zipTree(outer)) {
+            include 'META-INF/jarjar/*.jar'
+            eachFile { it.path = it.name }
+        }
+    }
+    includeEmptyDirs = false
+    into jarJarDir
+}
+
+// Pasta de mods usada pelas execuções de desenvolvimento (runClient/runServer/runGameTestServer).
+def devModsDir = file('run/mods')
+def prepareDevMods = tasks.register('prepareDevMods', Copy) {
+    from(createJar, cobblemonJar, cobbreedingJar, kotlinForForgeJar, architecturyJar, clothConfigJar)
+    into devModsDir
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// Garante que os mods do pack estejam em run/mods antes de qualquer execução.
+tasks.matching { it.name.startsWith('prepare') && it.name.endsWith('Run') }.configureEach {
+    dependsOn prepareDevMods
+}
+
+dependencies {
+    compileOnly files(createJar, cobblemonJar, cobbreedingJar, kotlinForForgeJar, architecturyJar, jeiJar)
+    compileOnly fileTree(dir: jarJarDir, include: '*.jar').builtBy(extractJarJar)
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version        : minecraft_version,
+            minecraft_version_range  : minecraft_version_range,
+            neo_version              : neo_version,
+            loader_version_range     : loader_version_range,
+            mod_id                   : mod_id,
+            mod_name                 : mod_name,
+            mod_license              : mod_license,
+            mod_version              : mod_version,
+            create_version_range     : create_version_range,
+            cobblemon_version_range  : cobblemon_version_range,
+            cobbreeding_version_range: cobbreeding_version_range,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// Os GameTests só servem no desenvolvimento: ficam fora do jar distribuído.
+tasks.named('jar', Jar) {
+    exclude 'com/cobbleeggfilter/test/**'
+    exclude 'data/cobbleeggfilter/structure/**'
+}
+
+// Copia o jar para a pasta mods do modpack depois de cada build, trocando versões antigas deste mod.
+def installToPack = tasks.register('installToPack') {
+    group = 'build'
+    description = 'Copia o jar do mod para a pasta mods do modpack.'
+    def jarTask = tasks.named('jar', Jar)
+    dependsOn jarTask
+    doLast {
+        def built = jarTask.get().archiveFile.get().asFile
+        modsDir.listFiles({ File f -> f.name ==~ /${mod_id}-.*\.jar/ && f.name != built.name } as FileFilter)
+            .each { old -> logger.lifecycle("Removendo ${old.name} da pasta mods"); old.delete() }
+        java.nio.file.Files.copy(built.toPath(), new File(modsDir, built.name).toPath(),
+            java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        logger.lifecycle("Instalado ${built.name} em ${modsDir}")
+    }
+}
+tasks.named('build') { finalizedBy installToPack }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
