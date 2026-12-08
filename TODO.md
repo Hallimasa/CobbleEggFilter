@@ -33,7 +33,7 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 
 ## Integração
 
-- [x] Descrição do item no JEI (falta conferir no jogo).
+- [x] Descrição do item no JEI (conferida pelo usuário).
 
 ## Projeto
 
@@ -45,6 +45,6 @@ Em ordem de prioridade. Marque com `[x]` quando concluir.
 ## Por último
 
 - [x] **Escolher quais IVs precisam estar em 31:** 6 botões (PS, Atq, Def, AtE, DfE, Vel) ao lado do campo "IVs
-  31"; o ovo precisa ter 31 em todos os marcados. Falta conferir a tela no jogo.
+  31"; o ovo precisa ter 31 em todos os marcados. Conferido pelo usuário.
 - [x] **Juntar os dois critérios de IV:** opção B escolhida pelo usuário. A contagem "IVs 31: N ou mais" saiu; a linha 3
   tem só a legenda "IV 31 em:" e os 6 botões, bem mais largos. Filtros antigos ignoram a contagem.
